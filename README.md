@@ -32,10 +32,25 @@ npm install
 npm run dev
 ```
 
-Build produksi:
+Build produksi web:
 
 ```bash
 npm run build
+```
+
+## Menjalankan & Build Aplikasi Desktop Offline (Linux / Windows / macOS)
+
+Game ini bisa dijalankan sebagai aplikasi desktop 100% offline (tanpa browser, tekan `F11` untuk layar penuh):
+
+```bash
+# Jalankan langsung di jendela desktop offline
+npm run desktop:run
+
+# Build file portable Linux (.AppImage) ke folder release/
+npm run desktop:build:linux
+
+# Build file portable Windows (.exe) ke folder release/
+npm run desktop:build:win
 ```
 
 ## Deploy (Vercel / Cloudflare Pages / Netlify)

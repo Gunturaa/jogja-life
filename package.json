@@ -1,13 +1,55 @@
 {
   "name": "jogja-life",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "JOGJA LIFE: 3D open-world life simulator set in 1:1 Yogyakarta",
+  "author": "Gunturaa",
   "private": true,
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite --port 5173",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "desktop:run": "npm run build && electron .",
+    "desktop:dev": "ELECTRON_DEV_URL=http://127.0.0.1:5173 electron .",
+    "desktop:build": "npm run build && electron-builder",
+    "desktop:build:linux": "npm run build && electron-builder --linux AppImage",
+    "desktop:build:win": "npm run build && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.gunturaa.jogjalife",
+    "productName": "JOGJA LIFE",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icon.png",
+      "category": "Game"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.png"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.simulation-games"
+    }
   },
   "dependencies": {
     "@react-three/drei": "^9.117.3",
@@ -23,6 +65,8 @@
     "@types/react-dom": "^18.3.1",
     "@types/three": "^0.169.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
     "typescript": "^5.6.3",
     "vite": "^5.4.11"
   }
