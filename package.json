@@ -13,9 +13,9 @@
     "typecheck": "tsc --noEmit",
     "desktop:run": "npm run build && electron .",
     "desktop:dev": "ELECTRON_DEV_URL=http://127.0.0.1:5173 electron .",
-    "desktop:build": "npm run build && electron-builder",
-    "desktop:build:linux": "npm run build && electron-builder --linux AppImage",
-    "desktop:build:win": "npm run build && electron-builder --win portable"
+    "desktop:build": "npm run build && electron-builder --publish never",
+    "desktop:build:linux": "npm run build && electron-builder --linux AppImage --publish never",
+    "desktop:build:win": "npm run build && electron-builder --win portable --publish never"
   },
   "build": {
     "appId": "com.gunturaa.jogjalife",
