@@ -34,6 +34,7 @@
       "target": [
         "AppImage"
       ],
+      "artifactName": "JOGJA-LIFE-${version}-linux-x64.${ext}",
       "icon": "build/icon.png",
       "category": "Game"
     },
@@ -41,6 +42,7 @@
       "target": [
         "portable"
       ],
+      "artifactName": "JOGJA-LIFE-${version}-win-x64-portable.${ext}",
       "icon": "build/icon.png"
     },
     "mac": {
